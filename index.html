@@ -12,11 +12,13 @@
 :root{--green:#0f3d33;--deep:#0b2e27;--yellow:#ffc247;--white:#f7f4ea;--soft:#c9d8cf;--ink:#12362e;--mute:#47645b}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:400 17px/1.5 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;background:var(--green);color:var(--white);overflow-x:hidden}
+body{font:400 17px/1.5 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;background:var(--green);color:var(--white);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+/* spare height in the Superhive frame is shared between the sections */
+body>section{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
 img,video{display:block;width:100%;height:auto}
 h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
 a{color:inherit}
-.wrap{max-width:900px;margin:0 auto;padding:0 clamp(16px,5vw,40px)}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 clamp(16px,5vw,40px)}
 
 .hero{padding-top:36px;background:var(--green)}
 .hero h1{font-size:clamp(44px,13.5vw,104px)}
