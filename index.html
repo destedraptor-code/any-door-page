@@ -202,13 +202,15 @@ const vids=[...document.querySelectorAll('video:not(.loop)')];
 const load=v=>{if(!v.src){v.src=v.dataset.src}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25});
 vids.forEach(v=>{io.observe(v);v.parentElement.addEventListener('click',()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;if(document.fullscreenElement)document.exitFullscreen();else if(f)try{const p=f.call(v);p&&p.catch&&p.catch(()=>{})}catch(e){}})});
-// tiles: with a mouse (or keyboard focus) a tile plays only while pointed at and starts from its still picture; touch screens cannot hover, so there it plays while visible
-{const tiles=[...document.querySelectorAll('.grid video')],hov=matchMedia('(hover:hover)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+// tiles: every tile is a still picture; only the one under the pointer (or with keyboard focus) plays, never two at once
+{const tiles=[...document.querySelectorAll('.grid video')],
 at={sides:.68,drop:2.93,size:2.52,layout:1.28,glass:2.28,handle:.15,double:3.1,finish:1.08,open:2.18};
 const ready=v=>{if(!v.src){v.preload='auto';load(v);v.addEventListener('loadedmetadata',()=>{if(!v.currentTime)v.currentTime=at[v.dataset.src.match(/loop_(\w+)/)[1]]||0},{once:true})}};
-const tio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(hov){if(e.isIntersecting)ready(v)}else if(!calm){if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}}),{threshold:.1});
-tiles.forEach(v=>{tio.observe(v);if(!hov)return;const a=v.closest('a'),go=()=>{ready(v);v.play().catch(()=>{})},stop=()=>{if(!a.matches(':hover'))v.pause()};
-a.addEventListener('mouseenter',go);a.addEventListener('mouseleave',()=>v.pause());a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))go()});a.addEventListener('blur',stop)})}
+const only=v=>{tiles.forEach(o=>{if(o!==v)o.pause()});if(v){ready(v);v.play().catch(()=>{})}};
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ready(e.target);else e.target.pause()}),{threshold:.1});
+tiles.forEach(v=>{const a=v.closest('a');tio.observe(v);
+a.addEventListener('pointerenter',()=>only(v));a.addEventListener('pointerleave',()=>v.pause());a.addEventListener('pointercancel',()=>v.pause());
+a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))only(v)});a.addEventListener('blur',()=>v.pause())})}
 // tile links: plain #links cannot scroll the shop page around an embedded frame
 document.querySelectorAll('.grid a').forEach(a=>a.addEventListener('click',e=>{const s=document.querySelector(a.getAttribute('href'));if(s){e.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}));
 // the four direction buttons jump to that part of the video
