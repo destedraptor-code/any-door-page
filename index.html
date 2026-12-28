@@ -53,6 +53,9 @@ figure.v{position:relative;cursor:zoom-in}
 .facts li{padding:6px 12px;border-radius:6px;font-weight:600;font-size:15px}
 .g .facts li{background:var(--deep);color:var(--white)} .w .facts li{background:#dfe8df;color:var(--ink)}
 
+.made{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.made .wide{grid-column:1/-1}
+.made a{display:block;border-radius:12px;overflow:hidden;cursor:zoom-in}.made a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.note{margin-top:12px;font-size:14.5px;color:var(--mute)}
 .box{background:var(--yellow);color:var(--ink);padding:48px 0}
 .box h2{font-size:clamp(32px,8.2vw,60px);margin-bottom:18px}
 .box dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:clamp(17px,3.2vw,20px)}
@@ -90,6 +93,19 @@ figure.v{position:relative;cursor:zoom-in}
   </nav>
 </div></section>
 
+<section class="f w" id="made">
+<div class="wrap">
+  <h2>Made with Any Door</h2>
+  <p class="lead">Finished scenes, rendered in Blender with Cycles. Click a picture to see it larger.</p>
+  <div class="made">
+    <a class="wide" href="made_bedroom.webp" target="_blank" rel="noopener"><img loading="lazy" src="made_bedroom.webp" width="2400" height="1200" alt="White five-panel door in a sunlit bedroom with a potted tree"></a>
+    <a href="made_entry.webp" target="_blank" rel="noopener"><img loading="lazy" src="made_entry.webp" width="1800" height="1800" alt="Arched white double door with rain glass under a timber porch"></a>
+    <a href="made_pine.webp" target="_blank" rel="noopener"><img loading="lazy" src="made_pine.webp" width="1800" height="1800" alt="Pine door with six glass panes beside a stone wall"></a>
+    <a class="wide" href="made_porch.webp" target="_blank" rel="noopener"><img loading="lazy" src="made_porch.webp" width="2400" height="1200" alt="Red six-panel front door at golden hour"></a>
+  </div>
+  <p class="note">The doors are Any Door. The rooms, plants and scenery are not included.</p>
+</div>
+</section>
 <section class="f g" id="sides"><div class="wrap">
   <h2>Left, right, front, back</h2>
   <p class="lead">Four arcs on the floor show every way the door can swing. Click one and the door is rehung: hinges, handle and all. Then drag the dial to open it.</p>
