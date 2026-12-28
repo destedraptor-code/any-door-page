@@ -184,6 +184,8 @@ const vids=[...document.querySelectorAll('video')];
 const load=v=>{if(!v.src){v.src=v.dataset.src}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.play().catch(()=>{v.controls=true})}else v.pause()}),{threshold:.25});
 vids.forEach(v=>{io.observe(v);v.parentElement.addEventListener('click',()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;if(document.fullscreenElement)document.exitFullscreen();else if(f)try{const p=f.call(v);p&&p.catch&&p.catch(()=>{})}catch(e){}})});
+// tile links: plain #links cannot scroll the shop page around an embedded frame
+document.querySelectorAll('.grid a').forEach(a=>a.addEventListener('click',e=>{const s=document.querySelector(a.getAttribute('href'));if(s){e.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}}));
 // the four direction buttons jump to that part of the video
 const vs=document.getElementById('vs'),bs=[...document.querySelectorAll('.pick button')],part=i=>.5+i*3.7;
 bs.forEach(b=>b.addEventListener('click',()=>{load(vs);const go=()=>{vs.currentTime=part(+b.dataset.t);vs.play().catch(()=>{})};vs.readyState?go():vs.addEventListener('loadedmetadata',go,{once:true})}));
